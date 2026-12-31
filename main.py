@@ -1,6 +1,7 @@
 from typing import Any, Dict, Optional
 from dataclasses import asdict
 from enum import Enum
+from pathlib import Path
 import json
 import urllib.request
 
@@ -66,14 +67,17 @@ app = FastAPI(
 # STATIC DASHBOARD
 # ======================================================
 
-app.mount(
-    "/dashboard-ui",
-    StaticFiles(
-        directory="frontend",
-        html=True
-    ),
-    name="dashboard-ui"
-)
+FRONTEND_DIR = Path(__file__).resolve().parent / "frontend"
+
+if FRONTEND_DIR.exists():
+    app.mount(
+        "/dashboard-ui",
+        StaticFiles(
+            directory=str(FRONTEND_DIR),
+            html=True
+        ),
+        name="dashboard-ui"
+    )
 
 
 # ======================================================

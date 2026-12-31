@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 import json
 
@@ -12,7 +13,10 @@ class SecureExecutor:
         sandbox_dir="sandbox",
         output_validator=None
     ):
-        self.sandbox_dir = Path(sandbox_dir)
+        if os.environ.get("VERCEL") and sandbox_dir == "sandbox":
+            self.sandbox_dir = Path("/tmp/sandbox")
+        else:
+            self.sandbox_dir = Path(sandbox_dir)
 
         self.sandbox_dir.mkdir(
             parents=True,
