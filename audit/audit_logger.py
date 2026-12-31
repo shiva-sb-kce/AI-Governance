@@ -1,16 +1,8 @@
 import json
 import os
 from datetime import datetime, timezone
+import os
 from pathlib import Path
-
-
-# ============================================================
-# PROJECT PATH
-# ============================================================
-
-# audit/audit_logger.py
-#        ↑
-# parents[1] = AI-Governance project root
 
 BASE_DIR = Path(__file__).resolve().parents[1]
 
