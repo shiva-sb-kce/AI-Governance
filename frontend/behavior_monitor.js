@@ -189,7 +189,9 @@
         item.href = "#";
 
         item.innerHTML = `
-            <span class="nav-icon">🧠</span>
+            <span class="nav-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+            </span>
             <span>AI Behavior Monitor</span>
         `;
 
@@ -300,7 +302,8 @@
             class="refresh-btn"
             type="button"
         >
-            ↻ Refresh
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            <span>Refresh</span>
         </button>
 
     </div>
@@ -383,7 +386,7 @@
                 class="refresh-btn"
                 type="button"
             >
-                ▶ Run Qwen Agent
+                Run Qwen Agent
             </button>
 
 
@@ -506,7 +509,7 @@
             class="refresh-btn"
             type="button"
         >
-            🛡 Request Human Approval
+            Request Human Approval
         </button>
 
     </div>
@@ -545,7 +548,7 @@
             </span>
 
             <span class="stat-icon">
-                ◈
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
             </span>
 
         </div>
@@ -572,8 +575,8 @@
                 ALLOWED
             </span>
 
-            <span class="stat-icon">
-                ✓
+            <span class="stat-icon stat-icon-success">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
             </span>
 
         </div>
@@ -600,8 +603,8 @@
                 BLOCKED
             </span>
 
-            <span class="stat-icon">
-                ⛔
+            <span class="stat-icon stat-icon-danger">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
             </span>
 
         </div>
@@ -794,52 +797,49 @@
     </div>
 
 
-    <div
-        style="
-            display:flex;
-            align-items:center;
-            justify-content:center;
-            gap:18px;
-            flex-wrap:wrap;
-            padding:30px;
-            font-weight:600;
-        "
-    >
+    <div class="flow-pipeline">
 
-        <div class="stat-card">
-            🧠 Qwen3:8B
+        <div class="stat-card flow-node">
+            <span class="flow-node-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg>
+            </span>
+            <span>Qwen3:8B</span>
         </div>
 
-        <span>
-            →
-        </span>
+        <span class="flow-connector" aria-hidden="true"></span>
 
-        <div class="stat-card">
-            👁 Behavior Gateway
+        <div class="stat-card flow-node">
+            <span class="flow-node-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </span>
+            <span>Behavior Gateway</span>
         </div>
 
-        <span>
-            →
-        </span>
+        <span class="flow-connector" aria-hidden="true"></span>
 
-        <div class="stat-card">
-            🛡 Governance Engine
+        <div class="stat-card flow-node">
+            <span class="flow-node-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </span>
+            <span>Governance Engine</span>
         </div>
 
-        <span>
-            →
-        </span>
+        <span class="flow-connector" aria-hidden="true"></span>
 
-        <div class="stat-card">
-            ⚖ ALLOW / APPROVAL / BLOCK
+        <div class="stat-card flow-node">
+            <span class="flow-node-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </span>
+            <span>ALLOW / APPROVAL / BLOCK</span>
         </div>
 
-        <span>
-            →
-        </span>
+        <span class="flow-connector" aria-hidden="true"></span>
 
-        <div class="stat-card">
-            ▶ Secure Executor
+        <div class="stat-card flow-node">
+            <span class="flow-node-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </span>
+            <span>Secure Executor</span>
         </div>
 
     </div>
@@ -1425,7 +1425,7 @@
                     false;
 
                 button.textContent =
-                    "▶ Run Qwen Agent";
+                    "Run Qwen Agent";
 
             }
         }
@@ -1537,7 +1537,7 @@
 
                     status.innerHTML = `
                         <strong>
-                            ⏳ Human approval required.
+                            Human approval required.
                         </strong>
                         The action has been stopped before execution.
                         Open <strong>Approvals</strong> to review and approve it.
@@ -1550,7 +1550,7 @@
 
                     status.innerHTML = `
                         <strong>
-                            🛡 Action blocked.
+                            Action blocked.
                         </strong>
                         Governance prevented execution.
                     `;
@@ -1595,7 +1595,7 @@
                                         font-weight:700;
                                     "
                                 >
-                                    → Go to Approvals and click
+                                    Go to Approvals and click
                                     <strong>Approve & Execute</strong>.
                                 </span>
                             `;

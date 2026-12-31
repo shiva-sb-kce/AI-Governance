@@ -1514,7 +1514,7 @@ function renderApprovals(
             <div class="approval-empty">
 
                 <div class="empty-icon">
-                    ✓
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                 </div>
 
                 <h3>
@@ -1683,7 +1683,7 @@ function renderApprovals(
                             approvalId
                         )}"
                     >
-                        ✓ Approve & Execute
+                        Approve & Execute
                     </button>
 
 
@@ -1695,7 +1695,7 @@ function renderApprovals(
                             approvalId
                         )}"
                     >
-                        ✕ Deny
+                        Deny
                     </button>
 
                 </div>
@@ -1846,14 +1846,14 @@ async function approveApproval(
         ) {
 
             window.alert(
-                "✓ Approval successful.\n\n" +
+                "Approval successful.\n\n" +
                 "The action was executed."
             );
 
         } else {
 
             window.alert(
-                "⚠ Approval processed,\n" +
+                "Approval processed,\n" +
                 "but the action was not executed."
             );
         }
@@ -1970,7 +1970,7 @@ async function denyApproval(
 
 
         window.alert(
-            "✓ Action denied.\n\n" +
+            "Action denied.\n\n" +
             "The action was NOT executed."
         );
 
@@ -3138,7 +3138,8 @@ function showAuditView(
                     class="refresh-btn"
                     type="button"
                 >
-                    ↻ Refresh
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                    <span>Refresh</span>
                 </button>
 
             </div>
@@ -3385,14 +3386,16 @@ function setActiveNavigation(
     target
 ) {
 
-    navItems.forEach(
-        nav => {
+    document
+        .querySelectorAll(".nav-item")
+        .forEach(
+            nav => {
 
-            nav.classList.remove(
-                "active"
-            );
-        }
-    );
+                nav.classList.remove(
+                    "active"
+                );
+            }
+        );
 
 
     const targetElement =
