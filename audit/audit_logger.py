@@ -1,4 +1,5 @@
 import json
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -14,7 +15,9 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parents[1]
 
 DEFAULT_LOG_FILE = (
-    BASE_DIR / "logs" / "audit.jsonl"
+    Path("/tmp/logs/audit.jsonl")
+    if os.environ.get("VERCEL")
+    else BASE_DIR / "logs" / "audit.jsonl"
 )
 
 
